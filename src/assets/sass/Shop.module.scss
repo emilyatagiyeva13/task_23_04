@@ -1,0 +1,314 @@
+// =============================================
+// Shop Page — SCSS Module
+// =============================================
+
+$gold: #c9a96e;
+$gold-hover: #b8935a;
+$red: #e8453c;
+$text: #1a1a1a;
+$text-muted: #888;
+$bg: #f9f7f4;
+$white: #ffffff;
+$border: #e8e4df;
+$radius: 14px;
+
+.shop {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  padding: 40px 56px;
+  min-height: 100vh;
+  background: $bg;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+}
+
+// =============================================
+// Sidebar
+// =============================================
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar__section {
+  background: $white;
+  border-radius: $radius;
+  border: 1px solid $border;
+  padding: 20px 22px;
+}
+
+.sidebar__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: $text;
+  margin-bottom: 18px;
+}
+
+.sidebar__arrow {
+  font-size: 8px;
+  color: $text-muted;
+}
+
+// Range slider
+.sidebar__range {
+  margin-bottom: 10px;
+}
+
+.sidebar__rangeInput {
+  width: 100%;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, $red 0%, $red 100%);
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: $red;
+    cursor: pointer;
+    border: 2px solid $white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+}
+
+.sidebar__priceLabel {
+  font-size: 12px;
+  color: $text-muted;
+  margin: 0;
+}
+
+// Categories
+.sidebar__catList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar__catItem {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar__catLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  &:hover .sidebar__catName {
+    color: $gold;
+  }
+}
+
+.sidebar__checkbox {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid $border;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  position: relative;
+
+  &:checked {
+    background: $gold;
+    border-color: $gold;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border: 2px solid $white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.sidebar__catName {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: $text;
+  transition: color 0.15s ease;
+  text-transform: uppercase;
+}
+
+// =============================================
+// Main
+// =============================================
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Toolbar
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f0ede8;
+  border-radius: $radius;
+  padding: 14px 20px;
+}
+
+.toolbar__count {
+  font-size: 13px;
+  color: $text-muted;
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.toolbar__pages {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar__pageBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-muted;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: $white;
+    color: $text;
+  }
+
+  &__active {
+    background: #4a6b6b !important;
+    color: $white !important;
+  }
+}
+
+.toolbar__sort {
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: $text;
+  background: $white;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+
+  &:focus {
+    border-color: $gold;
+  }
+}
+
+// Grid
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1280px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid__item {
+  background: $white;
+  border-radius: $radius;
+  overflow: hidden;
+  border: 1px solid $border;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+// Loading
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.loading__spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $border;
+  border-top-color: $gold;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.pagination__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: $white;
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-muted;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+
+  &__active {
+    background: #4a6b6b !important;
+    border-color: #4a6b6b !important;
+    color: $white !important;
+  }
+}

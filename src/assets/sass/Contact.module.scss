@@ -1,0 +1,155 @@
+// Contact.module.scss
+
+.contact {
+  display: flex;
+  gap: 80px;
+  padding: 80px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 40px 24px;
+    gap: 48px;
+  }
+}
+
+// ── Sol — Info ────────────────────────────────────────
+.info {
+  flex: 0 0 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.info__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.info__item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.info__icon {
+  font-size: 1.4rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+  filter: sepia(1) saturate(2) hue-rotate(5deg) brightness(0.85);
+}
+
+.info__label {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.info__text {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0 0 2px;
+  line-height: 1.6;
+}
+
+.info__link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #c8a97e;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+// ── Sağ — Form ────────────────────────────────────────
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 2px;
+}
+
+.form__subtitle {
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__label {
+  font-size: 0.88rem;
+  color: #444;
+  font-weight: 500;
+}
+
+.form__input {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  outline: none;
+  transition: background 0.2s;
+
+  &:focus {
+    background: #ebebeb;
+  }
+}
+
+.form__textarea {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  outline: none;
+  resize: vertical;
+  transition: background 0.2s;
+
+  &:focus {
+    background: #ebebeb;
+  }
+}
+
+.form__btn {
+  margin-top: 4px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 16px 36px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  width: fit-content;
+  letter-spacing: 0.3px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #333;
+  }
+}

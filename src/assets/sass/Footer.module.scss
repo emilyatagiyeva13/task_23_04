@@ -1,0 +1,258 @@
+// =============================================
+// Footer — SCSS Module
+// =============================================
+
+$gold: #c9a96e;
+$gold-hover: #b8935a;
+$bg: #f0ede8;
+$text: #1a1a1a;
+$text-muted: #888;
+$border: rgba(0, 0, 0, 0.1);
+
+.footer {
+  background: $bg;
+  padding: 48px 56px 32px;
+  border-radius: 20px 20px 0 0;
+}
+
+// --- Brands ---
+.footer__brands {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); // 8 → 6
+  gap: 12px;
+  margin-bottom: 56px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.footer__brandItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+
+  &:hover .footer__brandImg {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.footer__brandImg {
+  width: 100%;
+  max-width: 110px;
+  height: 40px;
+  object-fit: contain;
+  opacity: 0.35;
+  filter: grayscale(100%);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+// --- Main grid ---
+.footer__main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid $border;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- Link columns ---
+.footer__links {
+  display: contents;
+}
+
+.footer__linkCol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer__link {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $text;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $gold;
+  }
+}
+
+// --- Newsletter ---
+.footer__newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__newsletterTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $text;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.footer__newsletterDesc {
+  font-size: 13px;
+  color: $text-muted;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 340px;
+}
+
+.footer__newsletterForm {
+  display: flex;
+  align-items: center;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+  margin-top: 8px;
+  padding-bottom: 10px;
+  gap: 8px;
+}
+
+.footer__newsletterInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: $text;
+  outline: none;
+  padding: 0;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.footer__newsletterBtn {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: $gold;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $gold-hover;
+  }
+}
+
+// --- Social ---
+.footer__social {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-end;
+
+  @media (max-width: 1024px) {
+    align-items: flex-start;
+  }
+}
+
+.footer__socialTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $text;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.footer__socialLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__socialBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: $gold;
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background: $gold-hover;
+    transform: translateY(-2px);
+  }
+}
+
+.footer__socialIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+// --- Bottom ---
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
+.footer__copyright {
+  font-size: 13px;
+  color: $text-muted;
+  margin: 0;
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer__legalLink {
+  font-size: 13px;
+  color: $text-muted;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.footer__legalDot {
+  font-size: 11px;
+  color: $text-muted;
+}

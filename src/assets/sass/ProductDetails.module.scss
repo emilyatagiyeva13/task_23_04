@@ -1,0 +1,170 @@
+// ProductDetails.module.scss
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  font-size: 1.2rem;
+  color: #888;
+}
+
+.wrapper {
+  display: flex;
+  gap: 60px;
+  padding: 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+}
+
+// ── Sol — şəkil ──────────────────────────────────────
+.imageCol {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+}
+
+// ── Sağ — məlumatlar ─────────────────────────────────
+.infoCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #888;
+  background: #f5f5f5;
+  padding: 8px 14px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #e05a5a;
+  margin: 0;
+}
+
+.description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.7;
+  margin: 0;
+}
+
+// ── Cart row ──────────────────────────────────────────
+.cartRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.quantityBox {
+  display: flex;
+  align-items: center;
+  background: #c8a97e;
+  border-radius: 6px 0 0 6px;
+  overflow: hidden;
+}
+
+.qtyBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 38px;
+  height: 50px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.qtyValue {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 36px;
+  text-align: center;
+}
+
+.addToCart {
+  background: #c8a97e;
+  color: #fff;
+  border: none;
+  padding: 0 28px;
+  height: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+  transition: background 0.2s;
+  letter-spacing: 0.3px;
+
+  &:hover {
+    background: #b8966a;
+  }
+}
+
+// ── Wishlist ──────────────────────────────────────────
+.wishlist {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  width: fit-content;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #e05a5a;
+  }
+}
+
+// ── Meta ──────────────────────────────────────────────
+.meta {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    color: #1a1a1a;
+  }
+}
